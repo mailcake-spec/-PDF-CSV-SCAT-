@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蝦皮出貨單 PDF 解析神器</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <h1>蝦皮寄件單解析工具</h1>
+            <p>輕鬆批量抽取訂單資訊，無需手動複製貼上</p>
+            <div class="upload-area">
+                <input type="file" id="pdfFileInput" accept="application/pdf">
+                <label for="pdfFileInput" class="btn primary-btn">選擇 PDF 檔案</label>
+            </div>
+            <p id="statusMsg" style="color: #4ade80; font-weight: bold; margin-top: 10px;"></p>
+            <button id="processBtn" class="btn success-btn" disabled>開始解析全檔</button>
+        </header>
+
+        <!-- Top Row: Preview and Coords -->
+        <div class="top-row">
+            <!-- Canvas Settings -->
+            <section class="preview-section glass-panel">
+                <div class="section-header">
+                    <h2>預覽與選取範圍</h2>
+                    <p>拖拉方塊對準目標。預設第一頁，適用全部頁面。</p>
+                </div>
+
+                <div class="canvas-container-wrapper">
+                    <div id="canvasContainer" class="canvas-container">
+                        <!-- Canvas will be dynamically added here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coords Panel -->
+            <section class="coords-section glass-panel">
+                <div class="section-header">
+                    <h2>擷取區域 (座標數據)</h2>
+                    <p>微調方塊後數值即刻反映</p>
+                </div>
+                <div id="debugPanel" class="debug-panel">
+                    <div id="coord-0"></div>
+                    <div id="coord-1"></div>
+                    <div id="coord-2"></div>
+                    <div id="coord-3"></div>
+                    <div id="coord-4"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Row: Results -->
+        <section class="results-section glass-panel">
+            <div class="section-header flex-center">
+                <h2>步驟 2：匯出資料</h2>
+                <button class="btn primary-btn" id="exportBtn" disabled>匯出 CSV</button>
+            </div>
+            <div class="table-container" style="max-height: 500px; overflow-y: auto;">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th>頁碼</th>
+                            <th>訂單編號</th>
+                            <th>收件人姓名</th>
+                            <th>聯絡電話#包裹查詢碼</th>
+                            <th>收件地址</th>
+                            <th>檢查</th>
+                            <th>收件人電話</th>
+                            <th>希望配達日YYYYMMDD</th>
+                            <th>希望配合時段<br>1(1300前)<br>2(1400-1800)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Loading from JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Load PDF.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="./main.js"></script>
+</body>
+
+</html>
